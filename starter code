@@ -1,0 +1,16 @@
+"""
+Name:
+Roll No:
+Assignment:
+"""
+
+def solve(numbers):
+    """Write your logic here and return the result."""
+    return sum(numbers)
+
+def main():
+    numbers = list(map(int, input("Enter numbers separated by spaces: ").split()))
+    print("Result:", solve(numbers))
+
+if __name__ == "__main__":
+    main()
