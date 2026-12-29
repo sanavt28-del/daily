@@ -1,0 +1,202 @@
+FUNDAMENTALS OF PROGRAMMING (FOP) • LESSON 3 NOTES
+Tokens in C and C++
+A token is the smallest unit of a program that means something to the compiler. This lesson covers each
+kind of token, how the compiler decides where one ends, and where C and C++ differ.
+Instructor: Dr. Shailesh Sivan · shaileshsivan.info · shaileshsivan@gmail.com
+1. What Is a Token?
+The first job of a compiler is lexical analysis: breaking the stream of characters into tokens.
+Grammar rules are then written in terms of tokens, not characters. For example, int total = price
+* 5; has seven tokens:
+int (Keyword) · total (Identifier) ·
+(Constant) · ; (Punctuator).
+= (Operator) · price (Identifier) ·
+* (Operator) · 5
+Kind What It Is Examples
+Keyword A word reserved by the language int, if, return
+Identifier A name chosen by the programmer or a library total, main, printf
+Constant (literal) A fixed value written in the code 42, 3.14,
+'A'
+, 0xFF
+String literal Text in double quotes "Hello"
+Operator A symbol that computes something +,
+==
+, &&,
+->
+Punctuator A symbol that structures the code ;, ,, {, }
+Not tokens: Spaces, tabs, newlines, and comments only separate tokens. A comment is replaced by
+a single space, so int/*x*/a; means int a;. White space is needed only where two tokens
+would otherwise join (inta is one identifier).
+Where Tokens Come From (Translation Phases)
+1. Lines ending in a backslash are joined to the next line.
+2. The file is split into preprocessing tokens and white space. Comments become a space.
+3. The preprocessor runs: #include and #define are carried out and macros are expanded.
+4. Escape sequences are converted and adjacent string literals are joined.
+5. Each preprocessing token becomes a token, and the compiler analyses the syntax.
+2. Keywords
+Keywords have a fixed meaning and cannot be used as names. They are case sensitive: int is a
+keyword, Int is not. main, printf, and cout are not keywords.
+FOP • Lesson 3: Tokens in C and C++ Page 1 of 5
+Standard Keywords Added
+C89
+(Original)
+auto break case char const continue default do double else enum extern
+float for goto if int long register return short signed sizeof static
+struct switch typedef union unsigned void volatile while
+inline restrict
+Bool
+Complex
+_
+_
+_
+Imaginary
+Added in
+C99
+Added in
+C11
+Added in
+C23
+_
+Alignas
+Thread
+_
+Alignof
+Atomic
+Generic
+Noreturn
+Static
+_
+_
+_
+_
+_
+local
+assert
+_
+_
+alignas alignof bool constexpr false nullptr static
+_
+unqual
+BitInt
+Decimal32
+Decimal64
+true typeof typeof
+_
+_
+_
+_
+_
+assert thread
+local
+_
+Decimal128
+In C++, final, override, import, and module are contextual identifiers — they act like keywords
+only in certain places, so int final = 1; is allowed.
+3. Identifiers
+Use letters, digits, and underscore (modern standards also allow many Unicode letters).
+The first character must not be a digit. No spaces or symbols such as -
+, @, or . (the $ sign is
+a compiler extension, not standard).
+A keyword cannot be used. Case matters: sum, Sum, and SUM are three different names.
+Reserved names: Avoid names starting with two underscores (__) or an underscore and a
+capital letter (_
+A). C++ also reserves any name containing two underscores in a row.
+Length: C guarantees at least 63 significant characters for internal names and 31 for external
+names. C++ recommends at least 1024.
+4. Constants (Literals)
+Integer Constants
+Base Prefix Example (26)
+Decimal none 26
+Octal 0 032
+Hexadecimal 0x, 0X 0x1A
+Binary (C23, C++14) 0b, 0B 0b11010
+Suffixes: u (unsigned), l (long), ll (long long), combinable as in 26ULL. Digit separator in
+C23/C++14: 1'000'000.
+FOP • Lesson 3: Tokens in C and C++ Page 2 of 5
+Floating Constants
+Example Meaning Type
+3.14 Ordinary form double
+.5, 5. A digit on one side of the point is enough double
+6.02e23 6.02 × 1023 double
+2.5f Suffix f float
+2.5L Suffix L long double
+0x1.8p1 Hexadecimal: 1.5 × 21
+= 3.0 (C99, C++17) double
+Note: A minus sign is not part of a constant.
+constant 5.
+-5 is two tokens: the operator - applied to the
+5. Character & String Literals
+A character constant uses single quotes ('A' is one number). A string literal uses double quotes
+("A" is an array of two characters: 'A' and '\0'). Adjacent string literals are automatically joined
+("Hello,
+" "world" → "Hello, world").
+Point C C++
+Type of 'A' int char
+Type of "Hi" char[3] const char[3]
+Raw strings R"(C:\new)" not available C++11
+Prefixes L, u8, u, U L, u8, u, U
+Escape Sequences
+Escape Meaning Escape Meaning
+\n New line \t Horizontal tab
+\\ Backslash \" Double quote
+\' Single quote \0 Null character
+\r Carriage return \a Alert (bell)
+\b Backspace \f Form feed
+\v Vertical tab \? Question mark
+\ooo Octal code (\101 is A) \xhh Hex code (\x41 is A)
+FOP • Lesson 3: Tokens in C and C++ Page 3 of 5
+6. Operators (Precedence: High to Low)
+Group Operators Associativity
+Scope (C++) :: Left to right
+Postfix () [] . -> x++ x-- Left to right
+Unary ++x --x + - ! ~ * & sizeof (type) Right to left
+Member pointer (C++).
+* ->* Left to right
+Multiplicative * / % Left to right
+Additive + - Left to right
+Shift << >> Left to right
+Three-way (C++20) <=> Left to right
+Relational < <= > >= Left to right
+Equality== != Left to right
+Bitwise AND / XOR / OR & ·
+^
+· | Left to right
+Logical AND / OR && · || Left to right
+Conditional ?: Right to left
+Assignment= += -= *= /= %= <<= >>= &= ^= |= Right to left
+Comma , Left to right
+7. Punctuators & Maximal Munch
+Common punctuators include ; (end statement), , (separator), { } (block), ( )
+(parameters/grouping), [ ] (array subscript), : (labels/cases), ... (variadic), and # ##
+(preprocessor). Digraphs include <% %> for { }, <: :> for [ ], and %: for #.
+Maximal munch: The lexer reads left to right and always takes the longest sequence of characters
+that can form a token:
+You Write Tokens Result
+a+++b a ++ + b Valid: (a++) + b
+a+++++b a ++ ++ + b Error (write a++ + ++b)
+x-->0 x -- > 0 There is no “goes to” operator
+y = x/*p; y = x then comment Write x / *p
+a=-1 a = - 1 Assigns −1
+0x1e+1 one preprocessing number Error (write 0x1e + 1)
+FOP • Lesson 3: Tokens in C and C++ Page 4 of 5
+You Write Tokens Result
+vector<vector<int>> ends in >> C++11+ splits it into two >
+8. C and C++ Compared
+Feature C (C23) C++ (C++20)
+Keywords Fewer Many more (class, template, new)
+Extra punctuators :: for attributes ::, .
+*
+,
+->*
+, <=>
+Word operators and is a macro (<iso646.h>) and is built into the language
+Type of 'a' int char
+Raw / User-defined literals No Yes
+class as variable name Allowed Not allowed
+restrict, _
+Generic Keywords Not keywords
+// comments Since C99 Yes
+Practice — Count the tokens: int a = 10;
+Answer: 5 tokens — int (keyword), a (identifier),
+(punctuator).
+= (operator), 10 (constant), ;
+FOP • Lesson 3: Tokens in C and C++ 
