@@ -1,0 +1,30 @@
+#include <iostream>
+#include <map>
+using namespace std;
+
+int main() {
+    map<string, string> dictionary;
+    string word, meaning;
+
+    // Adding words and meanings
+    for (int i = 0; i < 5; i++) {
+        cout << "Enter word: ";
+        cin >> word;
+
+        cout << "Enter meaning: ";
+        cin.ignore();
+        getline(cin, meaning);
+
+        dictionary[word] = meaning;
+    }
+
+    // Displaying dictionary
+    cout << "\n--- DICTIONARY ---\n";
+
+    for (auto entry : dictionary) {
+        cout << entry.first << " : "
+             << entry.second << endl;
+    }
+
+    return 0;
+}
