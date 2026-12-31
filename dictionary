@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Dictionary {
+    char word[30];
+    char meaning[100];
+};
+
+int main() {
+    struct Dictionary d[5];
+    int i;
+
+    printf("Enter 5 words and their meanings:\n");
+
+    for (i = 0; i < 5; i++) {
+        printf("\nEnter word: ");
+        scanf("%s", d[i].word);
+
+        printf("Enter meaning: ");
+        scanf(" %[^\n]", d[i].meaning);
+    }
+
+    printf("\n--- DICTIONARY ---\n");
+
+    for (i = 0; i < 5; i++) {
+        printf("%s : %s\n", d[i].word, d[i].meaning);
+    }
+
+    return 0;
+}
